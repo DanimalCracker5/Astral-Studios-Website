@@ -2,117 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#0c0d11"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Astral Projection Game</title>
-<meta name="description" content="An open-world game where you can leave your body at any time. Trailer, screenshots, and downloads for iPhone, Android, Steam and Meta Quest."/>
-<link rel="canonical" href="https://astralstudios.llc/astral.html"/>
-<meta property="og:title" content="Astral Projection Game"/>
-<meta property="og:description" content="An open-world game where you can leave your body at any time. Trailer, screenshots, and downloads for iPhone, Android, Steam and Meta Quest."/>
-<meta property="og:image" content="https://astralstudios.llc/assets/img/share.jpg"/>
-<meta property="og:url" content="https://astralstudios.llc/astral.html"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" type="image/png" href="assets/favicon.png"/>
-<link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/shared.css?v=20261229"/>
+<link rel="canonical" href="https://astralstudios.llc/"/>
+<script>
+// The game is the home page now. Store listings and old posts still link here.
+location.replace('/' + location.search + (location.hash || ''));
+</script>
+<meta http-equiv="refresh" content="1; url=/"/>
 </head>
-<body data-page="astral">
-<script src="assets/nav.js?v=20261229"></script>
-
-<main id="main">
-<section class="band night game-head">
-  <div class="in">
-    <h1>Astral Projection Game</h1>
-    <p class="big">An open-world game where you can leave your body at any time and explore as a spirit. It&rsquo;s in early access.</p>
-  </div>
-</section>
-
-<section class="band night" id="trailer" style="padding-top:0">
-  <div class="film">
-    <video controls playsinline preload="none" poster="assets/img/race.webp" width="1280" height="720" title="Astral Projection Game trailer">
-      <source src="assets/trailer.mp4" type="video/mp4"/>
-    </video>
-  </div>
-</section>
-
-<div class="track" aria-hidden="true"></div>
-
-<section class="band orange" id="download">
-  <div class="in">
-    <h2>Get the game</h2>
-    <div class="stores">
-      <a data-store="ios" href="https://apps.apple.com/us/app/astral-projection-game/id6741694456" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.9c-.03-2.62 2.14-3.88 2.24-3.94-1.22-1.79-3.12-2.03-3.8-2.06-1.62-.16-3.16.95-3.98.95-.82 0-2.09-.93-3.43-.9-1.77.03-3.4 1.03-4.3 2.61-1.83 3.18-.47 7.89 1.32 10.47.87 1.26 1.91 2.68 3.28 2.63 1.32-.05 1.82-.85 3.41-.85 1.59 0 2.04.85 3.43.82 1.42-.02 2.31-1.29 3.18-2.55 1-1.46 1.42-2.87 1.44-2.95-.03-.01-2.76-1.06-2.79-4.2zM14.5 5.2c.72-.88 1.21-2.1 1.08-3.31-1.04.04-2.3.69-3.05 1.56-.67.78-1.25 2.02-1.09 3.21 1.16.09 2.34-.59 3.06-1.46z"/></svg><span><b>App Store</b><small>iPhone and iPad</small></span><i>Get it</i></a>
-      <a data-store="android" href="https://play.google.com/store/apps/details?id=com.AstralStudios.AstralFreeEdition" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.9a1.4 1.4 0 0 0-.6 1.2v17.8a1.4 1.4 0 0 0 .6 1.2l.1.1 10-10v-.4l-10-10-.1.1z"/><path d="M17 15.5 13.7 12.2 3.7 22.2c.4.4 1 .4 1.6.1L17 15.5z"/><path d="M17 8.5 5.3 1.7c-.6-.3-1.2-.3-1.6.1l10 10L17 8.5z"/><path d="m17 8.5-3.3 3.3 3.3 3.3 3.9-2.2c.7-.4.7-1.5 0-1.9L17 8.5z"/></svg><span><b>Google Play</b><small>Android</small></span><i>Get it</i></a>
-      <a data-store="steam" href="https://store.steampowered.com/app/3910490/Astral__Steam_Edition" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="open-line" aria-hidden="true"><circle cx="7" cy="16.4" r="3.1"/><circle cx="16.6" cy="7.4" r="3.4"/><path d="m9.4 14.4 4.9-4.6M3.2 13.9l1.3.6M19.1 18.6a9 9 0 1 1 1.4-11"/></svg><span><b>Steam</b><small>Windows</small></span><i>Get it</i></a>
-      <a data-store="quest" href="https://www.meta.com/experiences/astral-vr-edition/24935973916024636/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="open-line" aria-hidden="true"><path d="M3 11a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-2.3a2 2 0 0 1-1.6-.8l-.9-1.2a1.5 1.5 0 0 0-2.4 0l-.9 1.2a2 2 0 0 1-1.6.8H6a3 3 0 0 1-3-3v-2Z"/><path d="M8 19.5c1.2.6 2.6.9 4 .9s2.8-.3 4-.9"/></svg><span><b>Meta Quest</b><small>VR</small></span><i>Get it</i></a>
-    </div>
-  </div>
-</section>
-
-<section class="band spiritband">
-  <div class="in two">
-    <img src="assets/img/ghost.webp" alt="The game&rsquo;s ghost" width="560" height="560" loading="lazy"/>
-    <div>
-      <h2>Leave your body</h2>
-      <p class="big">You can do it any time, anywhere. Float around as a spirit, then go back to what you were doing.</p>
-      <div class="btns"><button class="btn" type="button" data-soul aria-pressed="false"><span data-soul-label>Leave your body</span></button></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="in shots">
-    <figure class="wide">
-      <img src="assets/img/build.webp" alt="A six-armed player placing a see-through gas station on the grass" width="1280" height="650" loading="lazy"/>
-      <h3>Put down a gas station</h3>
-      <p>Build with whatever you own. You can also make and save your own worlds, and turn on cheats to build without limits.</p>
-    </figure>
-    <figure class="half">
-      <img src="assets/img/ufo.webp" alt="A UFO with a glowing green rim flying over roads and snowy mountains" width="1140" height="640" loading="lazy"/>
-      <h3>Yes, you can fly the UFO</h3>
-      <p>Cars and motorcycles too.</p>
-    </figure>
-    <figure class="half">
-      <img src="assets/img/garage.webp" alt="The garage menu open, showing sports cars to choose from" width="1280" height="680" loading="lazy"/>
-      <h3>Fill your garage</h3>
-      <p>Earn money in the open world and spend it on more things to drive.</p>
-    </figure>
-    <figure class="wide">
-      <div class="trio">
-        <img src="assets/img/skeleton.webp" alt="A skeleton character" width="450" height="590" loading="lazy"/>
-        <img src="assets/img/cowboy.webp" alt="A cowboy character" width="450" height="590" loading="lazy"/>
-        <img src="assets/img/god.webp" alt="A blue character with six arms" width="450" height="590" loading="lazy"/>
-      </div>
-      <h3>Be a skeleton, a cowboy, or something with six arms</h3>
-    </figure>
-    <figure class="half">
-      <img src="assets/img/loop.webp" alt="A yellow supercar driving up an orange checkered loop" width="1088" height="660" loading="lazy"/>
-      <h3>Race</h3>
-      <p>Find tracks around the map, or start a Quick Race from the phone in the game.</p>
-    </figure>
-    <figure class="half">
-      <img src="assets/img/mech.webp" alt="A heavy armored robot standing in a house" width="800" height="650" loading="lazy"/>
-      <h3>Fight</h3>
-      <p>Waves of enemies in Arena, or fast Gunfight matches. Play online or host your own rules.</p>
-    </figure>
-  </div>
-</section>
-
-<section class="band yellow">
-  <div class="in two">
-    <div>
-      <h2>It&rsquo;s going to break sometimes</h2>
-      <p class="big">It&rsquo;s early access and I&rsquo;m one person. If you hit a bug, tell me what happened and what you were playing on.</p>
-      <div class="btns"><a class="btn dark" href="report-bug.html">Report a bug</a></div>
-    </div>
-    <div>
-      <h3>The car radio works in your browser too</h3>
-      <p style="margin:12px 0 18px">Same stations as in the game, no game needed.</p>
-      <a href="https://danimalcracker5.github.io/Astral-Projection-Game-Radio/" target="_blank" rel="noopener"><img src="assets/game-radio-preview.png" alt="Open Game Radio" width="1024" height="500" loading="lazy"/></a>
-    </div>
-  </div>
-</section>
-</main>
-
-</body>
+<body style="background:#08090d;color:#fff;font:20px sans-serif;padding:40px"><a href="/" style="color:#ffc60a">Astral Projection Game</a></body>
 </html>

@@ -1,5 +1,5 @@
 // Shared by every page: header, menu (with swipe), footer, spirit mode,
-// the "get the game" button, and business-card referrals.
+// store buttons that know your device, and business-card referrals.
 // Include with <script src="assets/nav.js"></script> at the top of <body>.
 // Set data-page="name" on <body> to mark the current link.
 
@@ -8,7 +8,7 @@
   const body = document.body;
 
   const PAGES = [
-    ['astral', 'astral.html', 'The game'],
+    ['home', 'index.html', 'The game'],
     ['news', 'news.html', 'News'],
     ['portfolio', 'portfolio.html', 'Other stuff'],
     ['contact', 'contact.html', 'Contact'],
@@ -30,9 +30,8 @@
   <div class="veil" id="veil"></div>
   <nav id="menu" aria-label="Main">
     <button class="close" type="button" id="menu-close">Close</button>
-    <a class="menu-home" href="${base}index.html"${body.dataset.page === 'home' ? ' aria-current="page"' : ''}>Home</a>
     ${links}
-    <p class="menu-tip">Swipe left anywhere to open this. Swipe right to close it.</p>
+    <p class="menu-tip">Swipe left to open this. Swipe right to close it.</p>
   </nav>
 </header>`);
 
@@ -63,6 +62,12 @@
   window.addEventListener('pageshow', () => setMenu(false));
   setMenu(false);
 
+  // At home the bar floats over the footage, then turns solid once you scroll.
+  const bar = document.querySelector('.top');
+  const solid = () => bar.classList.toggle('solid', window.scrollY > 24);
+  window.addEventListener('scroll', solid, { passive: true });
+  solid();
+
   // The page allows only vertical panning (touch-action in the stylesheet), so
   // sideways moves come here instead of scrolling.
   let swipe = null;
@@ -70,7 +75,7 @@
   document.addEventListener('touchstart', event => {
     swipe = null;
     if (!small.matches || event.touches.length !== 1) return;
-    if (event.target.closest('video, input, textarea, select, iframe, elevenlabs-convai')) return;
+    if (event.target.closest('.stage, dialog, video[controls], input, textarea, select, iframe, elevenlabs-convai')) return;
     const touch = event.touches[0];
     swipe = { x: touch.clientX, y: touch.clientY, lastX: touch.clientX, lastT: event.timeStamp, speed: 0, live: false, width: menu.offsetWidth };
   }, { passive: true });
@@ -133,7 +138,7 @@
     ghost.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
   function driftHome() {
-    drift(window.innerWidth - 74, window.innerHeight - 150);
+    drift(window.innerWidth - 104, window.innerHeight - 150);
   }
   function setSpirit(on, from) {
     root.classList.toggle('spirit', on);
@@ -162,7 +167,7 @@
   });
   document.addEventListener('pointerdown', event => {
     if (!root.classList.contains('spirit') || calm.matches || event.target.closest('a, button')) return;
-    drift(event.clientX - 42, event.clientY - 100);
+    drift(event.clientX - 48, event.clientY - 110);
     clearTimeout(homeTimer);
     homeTimer = setTimeout(driftHome, 2200);
   });
@@ -171,12 +176,6 @@
 
   /* --- things that need the rest of the page ------------------------------ */
 
-  const STORES = {
-    ios: ['https://apps.apple.com/us/app/astral-projection-game/id6741694456', 'Get it on iPhone'],
-    android: ['https://play.google.com/store/apps/details?id=com.AstralStudios.AstralFreeEdition', 'Get it on Android'],
-    quest: ['https://www.meta.com/experiences/astral-vr-edition/24935973916024636/', 'Get it on Quest'],
-    steam: ['https://store.steampowered.com/app/3910490/Astral__Steam_Edition', 'Get it on Steam'],
-  };
   function device() {
     const ua = navigator.userAgent;
     if (/OculusBrowser|Quest/i.test(ua)) return 'quest';
@@ -187,20 +186,18 @@
   }
 
   function ready() {
-    // One tap to the right store. Without a match the link keeps its default.
-    const mine = device();
+    // Your device's store goes first and lights up; the rest stay as they are.
+    const mine = document.querySelector(`[data-get="${device()}"]`);
     if (mine) {
-      document.querySelectorAll('[data-get]').forEach(link => {
-        link.href = STORES[mine][0];
-        link.textContent = STORES[mine][1];
-      });
-      const row = document.querySelector(`.stores [data-store="${mine}"]`);
-      if (row) { row.classList.add('mine'); row.parentElement.prepend(row); }
+      mine.classList.remove('line');
+      mine.querySelector('span').textContent = 'Get it on ' + mine.querySelector('span').textContent;
+      mine.parentElement.prepend(mine);
+      mine.parentElement.querySelector('button').classList.add('line');
     }
 
     // The background lap: a tall cut for phones, a wide one for everything else.
     document.querySelectorAll('video[data-lap]').forEach(video => {
-      const tall = window.innerWidth <= 720 && window.innerHeight > window.innerWidth;
+      const tall = window.innerWidth <= 859 && window.innerHeight > window.innerWidth;
       video.muted = true;
       video.poster = tall ? 'assets/img/lap-tall.webp' : 'assets/img/lap-wide.webp';
       if (calm.matches) return;

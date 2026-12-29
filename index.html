@@ -3,82 +3,101 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#0c0d11"/>
+<meta name="theme-color" content="#08090d"/>
 <title>Astral Projection Game, by Astral Studios</title>
 <meta name="description" content="An open-world game I have been making since 2020. Drive, build, fight, race, and leave your body whenever you want. On iPhone, Android, Steam and Meta Quest."/>
 <link rel="canonical" href="https://astralstudios.llc/"/>
 <meta property="og:title" content="Astral Projection Game, by Astral Studios"/>
 <meta property="og:description" content="An open-world game I have been making since 2020. Drive, build, fight, race, and leave your body whenever you want. On iPhone, Android, Steam and Meta Quest."/>
-<meta property="og:image" content="https://astralstudios.llc/assets/img/share.jpg"/>
+<meta property="og:image" content="https://astralstudios.llc/assets/img/share.jpg?v=2"/>
 <meta property="og:url" content="https://astralstudios.llc/"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" type="image/png" href="assets/favicon.png"/>
+<link rel="preload" href="assets/fonts/bangers.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/shared.css?v=20261229"/>
+<link rel="stylesheet" href="assets/shared.css?v=20261230"/>
 </head>
 <body data-page="home">
-<script src="assets/nav.js?v=20261229"></script>
+<script src="assets/nav.js?v=20261230"></script>
 
 <main id="main">
-<section class="hero" aria-labelledby="title">
+<section class="start" aria-labelledby="title">
   <video data-lap muted loop playsinline preload="none" poster="assets/img/lap-tall.webp" aria-hidden="true" tabindex="-1"></video>
+  <div class="say">
+    <h1 id="title" class="over"><span>Astral</span> <span>Projection</span> <span>Game</span></h1>
+    <div class="btns" id="download">
+      <a class="btn line" data-get="ios" href="https://apps.apple.com/us/app/astral-projection-game/id6741694456" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>iPhone</span></a>
+      <a class="btn line" data-get="android" href="https://play.google.com/store/apps/details?id=com.AstralStudios.AstralFreeEdition" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span>Android</span></a>
+      <a class="btn line" data-get="steam" href="https://store.steampowered.com/app/3910490/Astral__Steam_Edition" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg><span>Steam</span></a>
+      <a class="btn line" data-get="quest" href="https://www.meta.com/experiences/astral-vr-edition/24935973916024636/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg><span>Quest</span></a>
+      <button class="btn" type="button" id="trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg><span>Trailer</span></button>
+    </div>
+  </div>
   <button class="leave" type="button" data-soul aria-pressed="false">
     <img src="assets/img/ghost.webp" alt="" width="560" height="560"/>
-    <span data-soul-label>Leave your body</span>
+    <span class="over" data-soul-label>Leave your body</span>
   </button>
-  <div class="say">
-    <h1 id="title">Astral Projection Game</h1>
-    <p class="big">Drive, build, fight, race, and leave your body whenever you want.</p>
-    <div class="btns">
-      <a class="btn" href="astral.html#download" data-get>Get the game</a>
-      <a class="btn line" href="astral.html">See more of it</a>
-    </div>
-  </div>
 </section>
 
-<section class="band yellow">
-  <div class="in hello">
-    <h2>Hi, I&rsquo;m Daniel.</h2>
-    <div class="big">
-      <p>I&rsquo;ve been working on this game since 2020. It&rsquo;s my passion project.</p>
-      <p>It&rsquo;s in early access, so it has bugs, and I keep adding to it.</p>
-      <p>Astral Studios LLC is the company I made for it. It&rsquo;s just me.</p>
+<dialog class="film" id="film" aria-label="Trailer">
+  <button class="btn line" type="button" id="film-close">Close</button>
+  <video controls playsinline preload="none" poster="assets/img/lap-wide.webp"><source src="assets/trailer.mp4" type="video/mp4"/></video>
+</dialog>
+
+<section class="lot" aria-labelledby="lot">
+  <div class="stage">
+    <img src="assets/lot/lot.webp" alt="" width="2400" height="1125"/>
+    <img class="car" id="car" src="assets/lot/heater.webp" alt="" width="2400" height="1125"/>
+  </div>
+  <div class="sheet">
+    <h2 id="lot">What can you afford?</h2>
+    <div class="tag" aria-live="polite">
+      <p class="name over" id="car-name">Heater with Beater</p>
+      <p class="price" id="car-price">$600</p>
+      <p class="quote" id="car-quote">bro seriously don&rsquo;t buy this car</p>
+    </div>
+    <div class="arrows">
+      <button type="button" id="car-back" aria-label="Cheaper car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 2.5v19L3 12z"/></svg></button>
+      <button type="button" id="car-next" aria-label="Pricier car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12z"/></svg></button>
     </div>
   </div>
+  <ul class="keys" aria-label="Cars in the game">
+    <li><button type="button" data-car="heater" data-name="Heater with Beater" data-price="$600" data-quote="bro seriously don’t buy this car" aria-pressed="true"><img src="assets/lot/heater-s.webp" alt="Heater with Beater" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="reliable" data-name="Ol Reliable" data-price="$1,234.56" data-quote="Honestly a pretty good beater with heater" aria-pressed="false"><img src="assets/lot/reliable-s.webp" alt="Ol Reliable" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="weewoo" data-name="Old Wee Woo" data-price="$4,444.44" data-quote="" aria-pressed="false"><img src="assets/lot/weewoo-s.webp" alt="Old Wee Woo" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="van" data-name="Work Van" data-price="$5,000" data-quote="Free Ice Cream?" aria-pressed="false"><img src="assets/lot/van-s.webp" alt="Work Van" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="pickup" data-name="Pickup" data-price="$7,000" data-quote="" aria-pressed="false"><img src="assets/lot/pickup-s.webp" alt="Pickup" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="tractor" data-name="Tractor" data-price="$20,000" data-quote="Tractor..." aria-pressed="false"><img src="assets/lot/tractor-s.webp" alt="Tractor" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="over" data-name="Overcompensator" data-price="$85,000" data-quote="" aria-pressed="false"><img src="assets/lot/over-s.webp" alt="Overcompensator" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="bus" data-name="Bus" data-price="$100,000" data-quote="Very big and doesn’t turn well" aria-pressed="false"><img src="assets/lot/bus-s.webp" alt="Bus" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="garbage" data-name="Garbage Truck" data-price="$100,000" data-quote="Standard issue garbage truck" aria-pressed="false"><img src="assets/lot/garbage-s.webp" alt="Garbage Truck" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="legacy" data-name="Legacy Hypercar" data-price="$175,000" data-quote="" aria-pressed="false"><img src="assets/lot/legacy-s.webp" alt="Legacy Hypercar" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="hypercar" data-name="Hypercar" data-price="$250,000" data-quote="Iconic Italian ride with unrivaled speed." aria-pressed="false"><img src="assets/lot/hypercar-s.webp" alt="Hypercar" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="hurricane" data-name="Hurricane" data-price="$349,999" data-quote="" aria-pressed="false"><img src="assets/lot/hurricane-s.webp" alt="Hurricane" width="300" height="180" loading="lazy"/></button></li>
+    <li><button type="button" data-car="demon" data-name="Speed Demon" data-price="$1,500,000" data-quote="" aria-pressed="false"><img src="assets/lot/demon-s.webp" alt="Speed Demon" width="300" height="180" loading="lazy"/></button></li>
+  </ul>
 </section>
 
-<div class="track" aria-hidden="true"></div>
+<section class="wall" aria-label="Clips from the game">
+  <figure class="huge"><video data-clip="assets/clips/ufo.mp4" poster="assets/clips/ufo.webp" width="960" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="over">Fly the UFO</figcaption></figure>
+  <figure><video data-clip="assets/clips/mech.mp4" poster="assets/clips/mech.webp" width="720" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="over">Be a mech</figcaption></figure>
+  <figure><video data-clip="assets/clips/bike.mp4" poster="assets/clips/bike.webp" width="720" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="over">Ride first person</figcaption></figure>
+  <figure class="wide"><video data-clip="assets/clips/cockpit.mp4" poster="assets/clips/cockpit.webp" width="1280" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="over">Do 170 mph</figcaption></figure>
+  <figure><video data-clip="assets/clips/skins.mp4" poster="assets/clips/skins.webp" width="720" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="over">Pick a body</figcaption></figure>
+  <figure class="wide"><video data-clip="assets/clips/build.mp4" poster="assets/clips/build.webp" width="1280" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="over">Put down a gas station</figcaption></figure>
+  <figure><img src="assets/clips/arena.webp" alt="" width="720" height="540" loading="lazy"/><figcaption class="over">Fight waves in Arena</figcaption></figure>
+</section>
 
-<section class="band" id="ai">
-  <div class="in">
-    <div class="two">
-      <h2>I use AI to help make everything.</h2>
-      <p class="big">You should know that up front. I&rsquo;ll most likely keep doing it, too. Here&rsquo;s where it shows up.</p>
-    </div>
-    <dl class="ledger">
-      <div><dt>The game</dt><dd>My project since 2020. These days AI helps me build it.</dd></div>
-      <div><dt>The radio in the game</dt><dd>The songs are generated with Suno. I wrote the lyrics for some, and AI wrote the rest.</dd></div>
-      <div><dt>Guitar Helper</dt><dd>AI wrote the code. I use it to learn guitar.</dd></div>
-      <div><dt>This website</dt><dd>AI built it from what I told it to say and fix.</dd></div>
-      <div><dt>My phone number</dt><dd>An AI answers it.</dd></div>
-    </dl>
-    <div class="btns"><a class="btn" href="contact.html#ai">Want AI set up at your company?</a></div>
+<section class="me" aria-label="Who makes this">
+  <p><b>Hi, I&rsquo;m Daniel.</b> I&rsquo;ve been making this game since 2020. <img src="assets/lot/hurricane-s.webp" alt="" width="300" height="180" loading="lazy"/> It&rsquo;s my passion project. It&rsquo;s in early access and it&rsquo;s just me, so sometimes it breaks. <img src="assets/lot/heater-s.webp" alt="" width="300" height="180" loading="lazy"/></p>
+  <p>I use AI to help make everything now, and I&rsquo;ll most likely keep doing it. That goes for the game, the songs on the car radio and this website. An AI even answers my phone.</p>
+  <div class="links">
+    <a class="shout" href="report-bug.html">Report a bug</a>
+    <a class="shout" href="https://danimalcracker5.github.io/Astral-Projection-Game-Radio/" target="_blank" rel="noopener">Turn on the car radio</a>
+    <a class="shout" href="contact.html#ai">Get AI set up at your company</a>
   </div>
 </section>
-
-<div class="doors">
-  <a class="door sky" href="news.html">
-    <div class="pic"><img src="assets/img/race.webp" alt="" width="1280" height="720" loading="lazy"/></div>
-    <h2>What&rsquo;s new in the game</h2>
-    <p>Latest: Quick Races, Gunfights and Arena, with rules you can change.</p>
-  </a>
-  <a class="door orange" href="portfolio.html">
-    <div class="pic three"><img src="assets/img/upload-button.webp" alt="" width="900" height="943" loading="lazy"/><img src="assets/img/guitar.webp" alt="" width="780" height="1400" loading="lazy"/><img src="assets/img/inertia.webp" alt="" width="780" height="1400" loading="lazy"/></div>
-    <h2>Other stuff I&rsquo;ve made</h2>
-    <p>An upload button, a guitar app, a pay calculator, and a notes app I gave up on.</p>
-  </a>
-</div>
 </main>
-
+<script src="assets/home.js?v=20261230"></script>
 </body>
 </html>
