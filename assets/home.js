@@ -1,23 +1,18 @@
-// Home page only: the trailer, the car lot, and the clips that play as you reach them.
+// Home page only: the trailer, the vehicles, and the clips that play as you reach them.
 (function () {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* trailer, full screen */
   const film = document.getElementById('film');
   const reel = film.querySelector('video');
-  const lap = document.querySelector('video[data-lap]');
   document.getElementById('trailer').addEventListener('click', () => {
     film.showModal();
-    lap.pause();
     reel.play().catch(() => {});
   });
   document.getElementById('film-close').addEventListener('click', () => film.close());
-  film.addEventListener('close', () => {
-    reel.pause();
-    if (!calm.matches && !document.documentElement.classList.contains('spirit')) lap.play().catch(() => {});
-  });
+  film.addEventListener('close', () => reel.pause());
 
-  /* car lot */
+  /* vehicles */
   const keys = [...document.querySelectorAll('.keys button')];
   const car = document.getElementById('car');
   const name = document.getElementById('car-name');
@@ -40,17 +35,17 @@
     keys.forEach(k => k.setAttribute('aria-pressed', String(k === key)));
     name.textContent = key.dataset.name;
     price.textContent = key.dataset.price;
-    quote.textContent = key.dataset.quote;
+    quote.textContent = key.dataset.quote && `“${key.dataset.quote}”`;
 
     const image = fetchCar(at);
-    const leave = new Promise(done => setTimeout(done, calm.matches ? 0 : 340));
+    const leave = new Promise(done => setTimeout(done, calm.matches ? 0 : 220));
     car.classList.add('away');
     Promise.all([leave, image.decode().catch(() => {})]).then(() => {
       if (mine !== turn) return; // another car was picked while this one loaded
       car.src = image.src;
       car.classList.add('far');
       car.classList.remove('away');
-      car.offsetWidth; // start from the back of the lot
+      car.offsetWidth; // start off to the side
       car.classList.remove('far');
       fetchCar(wrap(at + 1));
       fetchCar(wrap(at - 1));

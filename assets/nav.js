@@ -1,4 +1,4 @@
-// Shared by every page: header, menu (with swipe), footer, spirit mode,
+// Shared by every page: header, menu (with swipe), footer,
 // store buttons that know your device, and business-card referrals.
 // Include with <script src="assets/nav.js"></script> at the top of <body>.
 // Set data-page="name" on <body> to mark the current link.
@@ -23,9 +23,6 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="mark" href="${base}index.html"><img src="${base}assets/img/wordmark.webp" alt="Astral Studios, home" width="440" height="200"></a>
-  <button class="soul" type="button" data-soul aria-pressed="false" aria-label="Leave your body">
-    <img src="${base}assets/img/ghost.webp" alt="" width="560" height="560">
-  </button>
   <button class="open" type="button" id="menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="veil" id="veil"></div>
   <nav id="menu" aria-label="Main">
@@ -61,12 +58,6 @@
   small.addEventListener('change', () => setMenu(false));
   window.addEventListener('pageshow', () => setMenu(false));
   setMenu(false);
-
-  // At home the bar floats over the footage, then turns solid once you scroll.
-  const bar = document.querySelector('.top');
-  const solid = () => bar.classList.toggle('solid', window.scrollY > 24);
-  window.addEventListener('scroll', solid, { passive: true });
-  solid();
 
   // The page allows only vertical panning (touch-action in the stylesheet), so
   // sideways moves come here instead of scrolling.
@@ -119,61 +110,6 @@
   document.addEventListener('touchend', endSwipe, { passive: true });
   document.addEventListener('touchcancel', endSwipe, { passive: true });
 
-  /* --- spirit mode: leave your body, the page turns to the spirit world --- */
-
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const ghost = document.createElement('img');
-  ghost.className = 'drifter';
-  ghost.src = base + 'assets/img/ghost.webp';
-  ghost.alt = '';
-  ghost.setAttribute('aria-hidden', 'true');
-  let homeTimer = 0;
-
-  const store = {
-    get() { try { return sessionStorage.getItem('spirit') === '1'; } catch (_) { return false; } },
-    set(on) { try { sessionStorage.setItem('spirit', on ? '1' : '0'); } catch (_) { /* fine without it */ } },
-  };
-
-  function drift(x, y) {
-    ghost.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-  }
-  function driftHome() {
-    drift(window.innerWidth - 104, window.innerHeight - 150);
-  }
-  function setSpirit(on, from) {
-    root.classList.toggle('spirit', on);
-    store.set(on);
-    document.querySelectorAll('[data-soul]').forEach(button => {
-      button.setAttribute('aria-pressed', String(on));
-      const label = on ? 'Get back in' : 'Leave your body';
-      const text = button.querySelector('[data-soul-label]');
-      if (text) text.textContent = label; else button.setAttribute('aria-label', label);
-    });
-    if (on) {
-      if (from) { const box = from.getBoundingClientRect(); drift(box.left, box.top); }
-      body.append(ghost);
-      ghost.offsetWidth;
-      driftHome();
-    } else {
-      ghost.remove();
-    }
-    document.querySelectorAll('video[data-lap]').forEach(video => {
-      if (on || calm.matches) video.pause(); else video.play().catch(() => {});
-    });
-  }
-  document.addEventListener('click', event => {
-    const button = event.target.closest('[data-soul]');
-    if (button) setSpirit(!root.classList.contains('spirit'), button);
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!root.classList.contains('spirit') || calm.matches || event.target.closest('a, button')) return;
-    drift(event.clientX - 48, event.clientY - 110);
-    clearTimeout(homeTimer);
-    homeTimer = setTimeout(driftHome, 2200);
-  });
-  window.addEventListener('resize', () => { if (ghost.isConnected) driftHome(); });
-  if (store.get()) root.classList.add('spirit');
-
   /* --- things that need the rest of the page ------------------------------ */
 
   function device() {
@@ -186,26 +122,15 @@
   }
 
   function ready() {
-    // Your device's store goes first and lights up; the rest stay as they are.
+    // Your device's store goes first and stands out; the rest stay quiet.
     const mine = document.querySelector(`[data-get="${device()}"]`);
     if (mine) {
+      const label = mine.querySelector('span');
       mine.classList.remove('line');
-      mine.querySelector('span').textContent = 'Get it on ' + mine.querySelector('span').textContent;
+      label.textContent = 'Get it on ' + label.textContent;
+      mine.parentElement.classList.add('known');
       mine.parentElement.prepend(mine);
-      mine.parentElement.querySelector('button').classList.add('line');
     }
-
-    // The background lap: a tall cut for phones, a wide one for everything else.
-    document.querySelectorAll('video[data-lap]').forEach(video => {
-      const tall = window.innerWidth <= 859 && window.innerHeight > window.innerWidth;
-      video.muted = true;
-      video.poster = tall ? 'assets/img/lap-tall.webp' : 'assets/img/lap-wide.webp';
-      if (calm.matches) return;
-      video.src = tall ? 'assets/img/lap-tall.mp4' : 'assets/img/lap-wide.mp4';
-      if (!root.classList.contains('spirit')) video.play().catch(() => {});
-    });
-
-    setSpirit(root.classList.contains('spirit'));
 
     body.insertAdjacentHTML('beforeend', `
 <footer class="foot">
